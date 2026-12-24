@@ -52,6 +52,18 @@
     .reveal:not(.in-view){opacity:0;transform:translateY(24px)}
     .reveal.in-view{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.65,.3,1),transform .5s cubic-bezier(.2,.65,.3,1)}
   }
+  .marquee-wrap{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+  .marquee-track{display:flex;gap:20px;width:max-content;padding:0 40px}
+  .testimonial-card{transition:box-shadow .15s ease,transform .15s ease}
+  .testimonial-card:hover{box-shadow:0 10px 28px rgba(16,24,64,.12);transform:translateY(-2px)}
+  @media (prefers-reduced-motion: no-preference){
+    .marquee-track{animation:marquee-scroll 38s linear infinite}
+    .marquee-wrap:hover .marquee-track{animation-play-state:paused}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-wrap{overflow-x:auto}
+  }
+  @keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (max-width:760px){
     .hero-grid{flex-direction:column !important}
     .nav-links{display:none !important}
@@ -271,6 +283,139 @@
         </div>
         <div class="reveal" style="width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;transition-delay:.16s">
           <img src="images/gallery-service.jpg" alt="Air conditioner service counter at the shop" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="padding:48px 0 88px;background:#F5F7FF;overflow:hidden">
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px 40px">
+      <div class="bs" style="color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Testimonials</div>
+      <h2 class="ns" style="font-size:30px;font-weight:800;color:#141A2E;margin:0 0 6px;letter-spacing:-.5px">What Baripada says on Google</h2>
+      <p class="bs" style="font-size:15px;color:#5A6286;margin:0">4.3&#9733; average from 10 reviews &mdash; here&rsquo;s a few, straight from Google.</p>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-track" role="list">
+        <div class="testimonial-card bs" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">SS</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Satya R Sahu</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; a year ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Best Air-conditioner Shop in Baripada&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#F2A541;display:flex;align-items:center;justify-content:center;color:#141A2E;font-weight:800;font-size:14px;flex-shrink:0">SS</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Shashi Shekhar</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; 4 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;All kind of refrigerator is serviced here as well as gas filling is also done.&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#10193E;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">BG</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bullet Gamer</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; 3 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Very good shop for AC, fridge and coolers&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#1E3A8A;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">IS</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Iswarkumar Sahu</div>
+              <div style="font-size:12px;color:#8891A8">Google user &middot; 5 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Best service for all types of AC.&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#2541B2;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">BP</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bhabanisankar Padhi</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; 3 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Good behaviour&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" aria-hidden="true" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">SS</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Satya R Sahu</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; a year ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Best Air-conditioner Shop in Baripada&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" aria-hidden="true" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#F2A541;display:flex;align-items:center;justify-content:center;color:#141A2E;font-weight:800;font-size:14px;flex-shrink:0">SS</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Shashi Shekhar</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; 4 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;All kind of refrigerator is serviced here as well as gas filling is also done.&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" aria-hidden="true" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#10193E;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">BG</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bullet Gamer</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; 3 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Very good shop for AC, fridge and coolers&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" aria-hidden="true" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#1E3A8A;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">IS</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Iswarkumar Sahu</div>
+              <div style="font-size:12px;color:#8891A8">Google user &middot; 5 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Best service for all types of AC.&rdquo;</p>
+        </div>
+        <div class="testimonial-card bs" aria-hidden="true" style="flex:0 0 320px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.06);border:1px solid #E1E6F7">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="ns" style="width:42px;height:42px;border-radius:50%;background:#2541B2;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:800;font-size:14px;flex-shrink:0">BP</div>
+            <div style="flex:1;min-width:0">
+              <div class="ns" style="font-weight:700;font-size:14px;color:#141A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bhabanisankar Padhi</div>
+              <div style="font-size:12px;color:#8891A8">Local Guide &middot; 3 years ago</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.94 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+          </div>
+          <div style="color:#F2A541;font-size:13px;letter-spacing:2px;margin-bottom:10px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:14.5px;line-height:1.6;color:#2B3156;margin:0">&ldquo;Good behaviour&rdquo;</p>
         </div>
       </div>
     </div>
