@@ -2,11 +2,11 @@
 
 Website for Nayak Refrigeration, an electronics & appliance repair shop in Baripada, Odisha (4.3★ on Google).
 
-A single static page (`index.html`, no build step) with sales/repair info, hours, contact details, and a photo gallery with placeholder slots.
+A single static page (`index.html`, no build step) with sales/repair info, hours, contact details, and a photo gallery — now using real shop photos from `images/`.
 
-## Adding your real photos
+## Updating photos
 
-Open `index.html` and search for the `<!-- Replace this box with: ... -->` comments. Each one shows the exact `<img>` tag to paste in, replacing the placeholder `<div>` above it. Drop your photo files (e.g. `shop-front.jpg`) in this same folder, commit, and push.
+Real shop photos live in `images/` (`hero.jpg`, `whyus.jpg`, `gallery-shop.jpg`, `gallery-product.jpg`, `gallery-service.jpg`, `contact-shop.jpg`). To swap one out, replace the file with a new photo of the same name (ideally similar aspect ratio — 4:3 for `hero`/`whyus`/`contact-shop`, square for the `gallery-*` ones), commit, and push.
 
 ## Deploying
 
